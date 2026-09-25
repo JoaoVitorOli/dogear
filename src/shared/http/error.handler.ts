@@ -4,6 +4,7 @@ import {
   isResponseSerializationError,
 } from 'fastify-type-provider-zod';
 import {
+  BadRequestError,
   ConflictError,
   ForbiddenError,
   NotFoundError,
@@ -37,6 +38,9 @@ export function registerErrorHandler(app: FastifyInstance): void {
     }
     if (error instanceof ConflictError) {
       return reply.status(409).send({ message: error.message });
+    }
+    if (error instanceof BadRequestError) {
+      return reply.status(400).send({ message: error.message });
     }
 
     if (isFastifyError(error) && error.statusCode !== undefined && error.statusCode < 500) {
