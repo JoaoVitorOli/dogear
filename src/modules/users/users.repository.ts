@@ -1,4 +1,4 @@
-import type { PrismaClient, User } from '../../generated/prisma/client.js';
+import { UserStatus, type PrismaClient, type User } from '../../generated/prisma/client.js';
 import type { DbClient } from '../../shared/database/database.types.js';
 
 export class UsersRepository {
@@ -18,5 +18,13 @@ export class UsersRepository {
       create: { email: data.email, name: data.name },
       update: {},
     });
+  }
+
+  async activate(id: string, passwordHash: string, db: DbClient = this.prisma): Promise<boolean> {
+    const { count } = await db.user.updateMany({
+      where: { id, status: UserStatus.PENDING },
+      data: { passwordHash, status: UserStatus.ACTIVE, activatedAt: new Date() },
+    });
+    return count === 1;
   }
 }

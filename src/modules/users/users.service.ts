@@ -26,4 +26,8 @@ export class UsersService {
       db,
     );
   }
+
+  activate(id: string, passwordHash: string, db?: DbClient): Promise<boolean> {
+    return this.usersRepository.activate(id, passwordHash, db);
+  }
 }
