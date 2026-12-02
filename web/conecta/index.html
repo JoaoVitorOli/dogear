@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conecta Telecom — Planos com Dogear incluso</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/conecta/conecta.css">
+</head>
+<body>
+  <div class="topstrip">Novidade: planos 50GB e Ilimitado agora com <strong>Dogear incluso</strong>, sem custo extra.</div>
+
+  <header class="container nav">
+    <a class="logo" href="/conecta"><span class="logo-dot"></span>conecta</a>
+    <nav class="nav-links">
+      <a class="hide-sm" href="#planos">Planos</a>
+      <a class="hide-sm" href="#">Ajuda</a>
+      <a href="#">Minha Conecta</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">Dogear incluso</span>
+        <h1>Internet 5G e uma biblioteca inteira no seu bolso.</h1>
+        <p>Contrate um plano Conecta com Dogear e ganhe e-books, audiobooks e minibooks enquanto seu plano estiver ativo.</p>
+        <a class="btn btn-lime" href="#planos">Ver planos</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="phone">
+          <div class="bar" style="width:40%"></div>
+          <div class="book">dogear</div>
+          <div class="bar"></div>
+          <div class="bar" style="width:70%"></div>
+        </div>
+        <div class="signal">5G</div>
+      </div>
+    </section>
+
+    <section class="section" id="planos">
+      <div class="section-head">
+        <h2>Escolha seu plano</h2>
+        <p class="muted">Sem fidelidade. Cancele quando quiser.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>Conecta 20GB</h3>
+          <div class="data">20<small>GB</small></div>
+          <div class="price">R$ <strong>49,90</strong>/mês</div>
+          <ul class="perks">
+            <li>Ligações ilimitadas</li>
+            <li>WhatsApp sem descontar da franquia</li>
+          </ul>
+          <button class="btn btn-outline btn-block" type="button" data-plan="conecta-20">Assinar</button>
+        </article>
+
+        <article class="plan featured">
+          <span class="ribbon">Mais vendido</span>
+          <h3>Conecta 50GB + Dogear</h3>
+          <div class="data">50<small>GB</small></div>
+          <div class="price">R$ <strong>79,90</strong>/mês</div>
+          <ul class="perks">
+            <li>Ligações ilimitadas</li>
+            <li>WhatsApp e redes sociais sem descontar</li>
+            <li class="dogear">Dogear incluso</li>
+          </ul>
+          <button class="btn btn-block" type="button" data-plan="conecta-50">Assinar</button>
+        </article>
+
+        <article class="plan">
+          <h3>Conecta Ilimitado + Dogear</h3>
+          <div class="data">∞</div>
+          <div class="price">R$ <strong>119,90</strong>/mês</div>
+          <ul class="perks">
+            <li>Internet ilimitada no 5G</li>
+            <li>Roaming nas Américas</li>
+            <li class="dogear">Dogear incluso</li>
+          </ul>
+          <button class="btn btn-outline btn-block" type="button" data-plan="conecta-ilimitado">Assinar</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>© 2026 Conecta Telecom (empresa fictícia).</span>
+    <span><a href="/conecta/integracao">Área técnica · Integração Dogear</a></span>
+  </footer>
+
+  <dialog id="checkout">
+    <!-- Step 1: form -->
+    <form class="dialog-body" id="checkout-form" novalidate>
+      <div class="dialog-head">
+        <h2>Finalizar assinatura</h2>
+        <button class="close" type="button" data-close aria-label="Fechar">×</button>
+      </div>
+      <div class="summary"><span id="summary-name"></span><strong id="summary-price"></strong></div>
+      <div id="checkout-message" hidden></div>
+      <div class="field">
+        <label for="c-name">Nome completo</label>
+        <input id="c-name" name="fullName" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="c-email">E-mail</label>
+        <input id="c-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <label class="check"><input type="checkbox" name="terms" required> Li e aceito os termos do plano (simulação, nenhuma cobrança é feita).</label>
+      <button class="btn btn-block" type="submit">Confirmar assinatura</button>
+    </form>
+
+    <!-- Step 2: result -->
+    <div class="dialog-body result" id="checkout-result" hidden>
+      <div class="icon" id="result-icon"></div>
+      <h2 id="result-title"></h2>
+      <p class="muted" id="result-text"></p>
+      <div class="dogear-box" id="result-dogear" hidden>
+        <img src="/assets/logo.svg" alt="">
+        <div>
+          <strong id="result-dogear-title"></strong>
+          <p class="muted" id="result-dogear-text" style="font-size:14px"></p>
+        </div>
+      </div>
+      <details class="tech" id="result-tech" hidden>
+        <summary>Detalhes técnicos da integração</summary>
+        <pre id="result-tech-body"></pre>
+      </details>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <a class="btn" href="/ativar" id="result-cta" hidden>Ativar meu Dogear</a>
+        <button class="btn btn-outline" type="button" data-close>Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/conecta/conecta.js"></script>
+  <script src="/assets/devbar.js"></script>
+</body>
+</html>

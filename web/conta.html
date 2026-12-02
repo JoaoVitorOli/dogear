@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha conta — Dogear</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/dogear.css">
+</head>
+<body>
+  <header class="container nav">
+    <a class="logo" href="/"><img class="logo-mark" src="/assets/logo.svg" alt="">dogear</a>
+    <nav class="nav-links">
+      <button class="btn btn-ghost btn-sm" type="button" id="logout">Sair</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="account-head">
+      <div>
+        <span class="eyebrow">Minha conta</span>
+        <h1 id="greeting"><span class="skeleton">Olá, leitor</span></h1>
+      </div>
+    </div>
+
+    <div class="account-grid">
+      <aside class="panel">
+        <div class="avatar" id="avatar">·</div>
+        <strong id="name">&nbsp;</strong>
+        <p class="muted" id="email">&nbsp;</p>
+        <dl class="kv">
+          <div><dt>Status</dt><dd id="status">—</dd></div>
+          <div><dt>Perfil</dt><dd id="role">—</dd></div>
+          <div><dt>ID</dt><dd id="user-id" class="muted">—</dd></div>
+        </dl>
+      </aside>
+
+      <section class="panel">
+        <h2>Minha estante</h2>
+        <div class="empty-shelf">
+          <div class="mini-shelf" aria-hidden="true">
+            <span style="height:60%"></span><span style="height:85%"></span><span style="height:70%"></span><span style="height:95%"></span><span style="height:55%"></span>
+          </div>
+          <h3>Sua estante está vazia por enquanto</h3>
+          <p class="muted">O catálogo e o acompanhamento de leitura chegam nas próximas versões.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { api, readerSession } from '/assets/api.js';
+
+    const token = readerSession.get();
+    if (!token) { location.replace('/entrar'); }
+
+    document.getElementById('logout').addEventListener('click', () => {
+      readerSession.clear();
+      location.href = '/';
+    });
+
+    const res = await api('/v1/me', { token });
+    if (res.status === 401) {
+      readerSession.clear();
+      location.replace('/entrar');
+    } else if (res.ok) {
+      const user = res.data;
+      const display = user.name || user.email.split('@')[0];
+      document.getElementById('greeting').textContent = `Olá, ${display.split(' ')[0]}`;
+      document.getElementById('avatar').textContent = display[0].toUpperCase();
+      document.getElementById('name').textContent = user.name ?? display;
+      document.getElementById('email').textContent = user.email;
+      document.getElementById('status').innerHTML = user.status === 'ACTIVE'
+        ? '<span class="badge badge-ok">ATIVA</span>'
+        : '<span class="badge badge-warn">PENDENTE</span>';
+      document.getElementById('role').textContent = user.role === 'ADMIN' ? 'Administrador' : 'Leitor';
+      document.getElementById('user-id').textContent = user.id;
+    } else {
+      document.getElementById('greeting').textContent = 'Não foi possível carregar sua conta';
+    }
+  </script>
+  <script src="/assets/devbar.js"></script>
+</body>
+</html>

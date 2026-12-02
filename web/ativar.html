@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ativar conta — Dogear</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/dogear.css">
+</head>
+<body>
+  <header class="container nav">
+    <a class="logo" href="/"><img class="logo-mark" src="/assets/logo.svg" alt="">dogear</a>
+  </header>
+
+  <main class="container auth-wrap">
+    <form class="auth-card" id="activate-form" novalidate>
+      <h1>Ative sua conta</h1>
+      <p class="muted">Crie uma senha para começar a ler. O link de ativação vale por 24 horas.</p>
+
+      <div id="message" hidden></div>
+
+      <div class="field" id="token-field">
+        <label for="token">Código de ativação</label>
+        <input id="token" name="token" autocomplete="off" required>
+        <span class="hint">Está no e-mail que você recebeu do Dogear.</span>
+      </div>
+      <div class="field">
+        <label for="password">Nova senha</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <span class="hint">Pelo menos 8 caracteres.</span>
+      </div>
+      <div class="field">
+        <label for="confirm">Confirme a senha</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+      </div>
+
+      <button class="btn btn-block" type="submit">Ativar conta</button>
+
+      <p class="auth-foot">Já ativou? <a href="/entrar">Entrar</a></p>
+    </form>
+  </main>
+
+  <script type="module">
+    import { api, setBusy, showMessage } from '/assets/api.js';
+
+    const form = document.getElementById('activate-form');
+    const message = document.getElementById('message');
+    const tokenFromLink = new URLSearchParams(location.search).get('token');
+
+    if (tokenFromLink) {
+      form.token.value = tokenFromLink;
+      document.getElementById('token-field').hidden = true;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const token = form.token.value.trim();
+      const password = form.password.value;
+
+      if (!token) { return showMessage(message, 'Informe o código de ativação.'); }
+      if (password.length < 8) { return showMessage(message, 'A senha precisa ter pelo menos 8 caracteres.'); }
+      if (password !== form.confirm.value) { return showMessage(message, 'As senhas não conferem.'); }
+
+      const button = form.querySelector('button');
+      setBusy(button, true, 'Ativando…');
+      const res = await api('/v1/auth/activate', { method: 'POST', body: { token, password } });
+      setBusy(button, false);
+
+      if (res.ok) {
+        location.href = '/entrar?ativada=1';
+        return;
+      }
+
+      if (res.status === 404 && /Route .* not found/i.test(res.data?.message ?? '')) {
+        showMessage(message, 'A ativação ainda não está disponível nesta versão da API (POST /v1/auth/activate).', 'info');
+        return;
+      }
+
+      showMessage(message, res.status === 400 && res.data?.issues
+        ? 'Confira os dados informados.'
+        : 'Este link é inválido ou expirou. Peça ao seu parceiro para liberar o acesso novamente.');
+    });
+  </script>
+  <script src="/assets/devbar.js"></script>
+</body>
+</html>

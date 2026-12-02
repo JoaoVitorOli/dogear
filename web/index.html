@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dogear — Seu próximo livro já está incluído</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/dogear.css">
+</head>
+<body>
+  <header class="container nav">
+    <a class="logo" href="/"><img class="logo-mark" src="/assets/logo.svg" alt="">dogear</a>
+    <nav class="nav-links">
+      <a class="hide-sm" href="#como-funciona">Como funciona</a>
+      <a class="hide-sm" href="#parceiros">Parceiros</a>
+      <a class="btn btn-sm" href="/entrar" id="nav-cta">Entrar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <span class="eyebrow">E-books · Audiobooks · Minibooks</span>
+        <h1>Seu próximo livro <em>já está incluído.</em></h1>
+        <p class="lead">O Dogear chega até você pela sua operadora, banco ou programa de benefícios. Sem cadastro, sem cartão: seu parceiro libera o acesso e você só precisa ativar a conta.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/entrar">Já tenho acesso</a>
+          <a class="btn btn-ghost" href="/ativar">Recebi um convite</a>
+        </div>
+      </div>
+      <div class="shelf" aria-hidden="true">
+        <div class="spine" style="height:78%;background:#2f4858"></div>
+        <div class="spine dog" style="height:92%;background:#c24d2c"></div>
+        <div class="spine" style="height:70%;background:#d9a441"></div>
+        <div class="spine" style="height:86%;background:#5b7553"></div>
+        <div class="spine lean" style="height:74%;background:#7a4e7e"></div>
+        <div class="spine" style="height:64%;background:#33658a"></div>
+        <div class="spine dog" style="height:82%;background:#8c3b2a"></div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <h2>Como funciona</h2>
+        <p class="muted">Não existe cadastro público. Cada conta Dogear nasce de um parceiro, e o seu acesso vale enquanto o benefício estiver ativo.</p>
+        <div class="steps">
+          <article class="step-card">
+            <div class="num">1</div>
+            <h3>Seu parceiro libera</h3>
+            <p class="muted">Ao contratar um plano com Dogear, o parceiro cria seu acesso usando o seu e-mail.</p>
+          </article>
+          <article class="step-card">
+            <div class="num">2</div>
+            <h3>Você ativa a conta</h3>
+            <p class="muted">Enviamos um link de ativação para o seu e-mail. É só criar uma senha.</p>
+          </article>
+          <article class="step-card">
+            <div class="num">3</div>
+            <h3>Leia onde quiser</h3>
+            <p class="muted">Busque no catálogo, acompanhe seu progresso e mantenha sua sequência de leitura.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Três jeitos de ler</h2>
+        <div class="formats">
+          <article class="format" style="background:#2f4858">
+            <h3>E-books</h3>
+            <p>Milhares de títulos para ler no seu ritmo.</p>
+          </article>
+          <article class="format" style="background:#8c3b2a">
+            <h3>Audiobooks</h3>
+            <p>Para o trânsito, a academia ou antes de dormir.</p>
+          </article>
+          <article class="format" style="background:#5b7553">
+            <h3>Minibooks</h3>
+            <p>As grandes ideias de um livro em 15 minutos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="parceiros">
+      <div class="container">
+        <h2>Onde encontrar o Dogear</h2>
+        <p class="muted">Procure o Dogear nos planos e benefícios dos nossos parceiros.</p>
+        <div class="partners">
+          <a class="partner-chip" href="/conecta">Conecta Telecom <small>planos móveis</small></a>
+          <span class="partner-chip">Banco Aurora <small>em breve</small></span>
+          <span class="partner-chip">Clube Vantagens <small>em breve</small></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>© 2026 Dogear. Projeto de estudo.</span>
+    <span><a href="/entrar">Entrar</a> · <a href="/ativar">Ativar conta</a></span>
+  </footer>
+
+  <script type="module">
+    import { readerSession } from '/assets/api.js';
+    if (readerSession.get()) {
+      const cta = document.getElementById('nav-cta');
+      cta.textContent = 'Minha conta';
+      cta.href = '/conta';
+    }
+  </script>
+  <script src="/assets/devbar.js"></script>
+</body>
+</html>

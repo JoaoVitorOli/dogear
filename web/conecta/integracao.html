@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integração Dogear — Conecta Telecom</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/conecta/conecta.css">
+</head>
+<body>
+  <header class="container nav">
+    <a class="logo" href="/conecta"><span class="logo-dot"></span>conecta</a>
+    <nav class="nav-links"><a href="/conecta">Voltar ao site</a></nav>
+  </header>
+
+  <main class="container tech-page">
+    <div>
+      <p class="muted" style="font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase">Área técnica</p>
+      <h1 style="font-size:32px;font-weight:800;letter-spacing:-0.02em">Integração Dogear</h1>
+      <p class="muted" style="margin-top:8px">A chave de API fica apenas no servidor da Conecta e nunca é enviada ao navegador dos clientes.</p>
+    </div>
+
+    <section class="tech-card">
+      <div class="status-line"><span class="status-dot" id="dot"></span><span id="status-text">Carregando…</span></div>
+      <dl class="meta">
+        <dt>Chave</dt><dd id="key-mask">—</dd>
+        <dt>Origem</dt><dd id="key-source">—</dd>
+        <dt>API Dogear</dt><dd id="api-url">—</dd>
+      </dl>
+    </section>
+
+    <form class="tech-card" id="key-form" novalidate>
+      <h2 style="font-size:18px;font-weight:800">Trocar chave</h2>
+      <p class="muted" style="font-size:14px">Cole a chave gerada no Dogear Admin. Ela fica só na memória do servidor: ao reiniciar o <code>web/server.mjs</code>, volta a valer a chave do <code>.env</code>.</p>
+      <div id="key-message" hidden></div>
+      <div class="field">
+        <label for="api-key">Nova chave de API</label>
+        <input id="api-key" name="apiKey" placeholder="dk_live_… ou dk_test_…" autocomplete="off" required>
+      </div>
+      <div><button class="btn" type="submit">Salvar chave</button></div>
+    </form>
+  </main>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+
+    async function load() {
+      const res = await fetch('/conecta/api/integracao').then((r) => r.json());
+      $('dot').className = `status-dot ${res.configured ? 'on' : ''}`;
+      $('status-text').textContent = res.configured ? 'Integração configurada' : 'Nenhuma chave configurada';
+      $('key-mask').textContent = res.configured ? `${res.prefix}…${res.lastFour}` : '—';
+      $('key-source').textContent = res.source;
+      $('api-url').textContent = res.apiUrl;
+    }
+
+    $('key-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = event.currentTarget.elements.apiKey;
+      const msg = $('key-message');
+      const res = await fetch('/conecta/api/integracao', {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ apiKey: input.value }),
+      });
+      const data = await res.json();
+      msg.hidden = false;
+      msg.className = `notice ${res.ok ? 'notice-success' : 'notice-error'}`;
+      msg.textContent = res.ok ? `Chave terminada em ${data.lastFour} salva.` : data.message;
+      if (res.ok) { input.value = ''; load(); }
+    });
+
+    load();
+  </script>
+  <script src="/assets/devbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar — Dogear</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/dogear.css">
+</head>
+<body>
+  <header class="container nav">
+    <a class="logo" href="/"><img class="logo-mark" src="/assets/logo.svg" alt="">dogear</a>
+  </header>
+
+  <main class="container auth-wrap">
+    <form class="auth-card" id="login-form" novalidate>
+      <h1>Bem-vindo de volta</h1>
+      <p class="muted">Entre para continuar sua leitura.</p>
+
+      <div id="message" hidden></div>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+
+      <button class="btn btn-block" type="submit">Entrar</button>
+
+      <p class="auth-foot">Recebeu acesso por um parceiro? <a href="/ativar">Ative sua conta</a></p>
+    </form>
+  </main>
+
+  <script type="module">
+    import { login, readerSession, setBusy, showMessage } from '/assets/api.js';
+
+    const form = document.getElementById('login-form');
+    const message = document.getElementById('message');
+
+    if (new URLSearchParams(location.search).get('ativada')) {
+      showMessage(message, 'Conta ativada! Agora é só entrar com a senha que você criou.', 'success');
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = form.email.value.trim();
+      const password = form.password.value;
+
+      if (!email || !password) {
+        showMessage(message, 'Preencha e-mail e senha.');
+        return;
+      }
+
+      const button = form.querySelector('button');
+      setBusy(button, true, 'Entrando…');
+      const res = await login(email, password);
+      setBusy(button, false);
+
+      if (res.token) {
+        readerSession.set(res.token);
+        location.href = '/conta';
+        return;
+      }
+
+      showMessage(message, res.status === 401 || res.status === 400
+        ? 'E-mail ou senha incorretos.'
+        : res.data?.message ?? 'Algo deu errado. Tente novamente.');
+    });
+  </script>
+  <script src="/assets/devbar.js"></script>
+</body>
+</html>

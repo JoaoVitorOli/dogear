@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dogear Admin</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Login -->
+  <main class="login" id="login-view" hidden>
+    <form class="login-card" id="login-form" novalidate>
+      <div class="login-brand"><img src="/assets/logo.svg" alt="">Dogear <span>Admin</span></div>
+      <div>
+        <h1 style="font-size:20px">Acesso restrito</h1>
+        <p class="muted">Entre com uma conta de administrador.</p>
+      </div>
+      <div id="login-message" hidden></div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <!-- App -->
+  <div class="shell" id="app-view" hidden>
+    <aside class="side">
+      <div class="login-brand"><img src="/assets/logo.svg" alt="">Dogear <span>Admin</span></div>
+      <nav>
+        <a href="#parceiros" class="on">Parceiros</a>
+        <a class="off">Catálogo <small>em breve</small></a>
+        <a class="off">Relatórios <small>em breve</small></a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <span class="muted">Painel administrativo</span>
+        <div class="user-pill">
+          <div class="av" id="admin-avatar">A</div>
+          <span id="admin-email"></span>
+          <button class="btn btn-ghost btn-sm" type="button" id="logout">Sair</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <h1>Parceiros</h1>
+          <p class="muted">Empresas que liberam acesso ao Dogear para os seus clientes via API.</p>
+        </div>
+
+        <section class="card">
+          <div class="card-head"><h2>Novo parceiro</h2></div>
+          <form class="card-body" id="partner-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="partner-name">Nome da empresa</label>
+                <input id="partner-name" name="name" placeholder="Ex.: Conecta Telecom" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="partner-rpm">Limite (req/min)</label>
+                <input id="partner-rpm" name="requestsPerMinute" type="number" min="1" max="10000" placeholder="100">
+              </div>
+              <button class="btn" type="submit">Criar parceiro</button>
+            </div>
+            <div id="partner-message" hidden style="margin-top:14px"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Parceiros cadastrados</h2>
+            <button class="btn btn-ghost btn-sm" type="button" id="add-existing">Adicionar por ID</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Parceiro</th><th>Status</th><th>Limite</th><th>Chaves emitidas</th><th></th></tr>
+              </thead>
+              <tbody id="partners"></tbody>
+            </table>
+          </div>
+        </section>
+        <p class="muted" style="font-size:12px">A API ainda não tem endpoint de listagem de parceiros. Esta tabela mostra os parceiros criados (ou adicionados por ID) neste navegador.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- API key issued -->
+  <dialog id="key-dialog">
+    <div class="dialog-body">
+      <div>
+        <h2 style="font-size:18px">Chave de API gerada</h2>
+        <p class="muted" id="key-partner"></p>
+      </div>
+      <div class="notice notice-info">Copie a chave agora. Por segurança ela não será exibida novamente: só guardamos o hash.</div>
+      <div class="secret">
+        <code id="key-value"></code>
+        <button class="btn btn-ghost" type="button" id="copy-key">Copiar</button>
+      </div>
+      <p class="muted" style="font-size:12.5px">Entregue a chave ao parceiro por um canal seguro. Na simulação, cole-a em <a href="/conecta/integracao" target="_blank" rel="noopener">Conecta › Integração</a>.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="close-key">Já copiei</button>
+    </div>
+  </dialog>
+
+  <!-- Add existing partner -->
+  <dialog id="existing-dialog">
+    <form class="dialog-body" id="existing-form" novalidate>
+      <h2 style="font-size:18px">Adicionar parceiro existente</h2>
+      <div class="field">
+        <label for="existing-id">ID do parceiro</label>
+        <input id="existing-id" name="id" placeholder="uuid" required>
+      </div>
+      <div class="field">
+        <label for="existing-name">Nome (apenas para exibição)</label>
+        <input id="existing-name" name="name" required>
+      </div>
+      <div class="dialog-actions" style="padding:0;border:0">
+        <button class="btn btn-ghost" type="button" id="cancel-existing">Cancelar</button>
+        <button class="btn" type="submit">Adicionar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/admin/admin.js"></script>
+  <script src="/assets/devbar.js"></script>
+</body>
+</html>
